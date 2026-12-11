@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ford Community Center</title>
+  <!-- ฟอนต์ Sans-serif รองรับภาษาไทย -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- ไอคอน Lucide -->
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.462.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    /* ตัวแปรสีและรูปทรงหลักตามธีมทางการ มินิมอล ขอบมน */
+    :root {
+      --bg-page: #FFFFFF;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --text-main: #090e17;
+      --text-muted: #40464e;
+      --navy: #0e26b2;
+      --navy-hover: #27548a;
+      --yellow: #FACC15;
+      --yellow-soft: #ede9bb;
+      --border-soft: #E5E7EB;
+      --border-strong: #CBD5E1;
+
+      --green: #16b954;
+      --green-hover: #1a8c44;
+      --green-box-bg: #ffffff;
+      --green-box-border: #0d8037;
+
+      --red: #DC2626;
+      --red-hover: #ea1818;
+      --red-box-bg: #ffffff;
+      --red-box-border: #c71414;
+
+      --done-bg: #E5E7EB;
+      --done-text: #40464e;
+
+      --radius-card: 4px;
+      --radius-control: 10px;
+      --radius-pill: 999px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: "Noto Sans Thai", "IBM Plex Sans Thai", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-mono-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* แถบนำทางด้านบน */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background-color: var(--navy);
+      color: var(--yellow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background-color: var(--bg-subtle);
+      padding: 2px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      background: var(--navy);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 400;
+      padding: 2px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .nav-btn:hover {
+      color: var(--text-main);
+      background-color: var(--navy-hover);
+    }
+
+    .nav-btn.active {
+      background-color: var(--navy);
+      color: #FFFFFF;
+      font-weight: 800;
+    }
+
+    /* โครงสร้างหน้าหลัก */
+    .container-main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    .section-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* แบนเนอร์หัวข้อ */
+    .hero-banner {
+      background-color: var(--navy);
+      color: #FFFFFF;
+      border-radius: var(--radius-card);
+      padding: 26px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--yellow);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .hero-desc {
+      margin: 8px 0 0;
+      font-size: 14px;
+      color: #E2E8F0;
+      max-width: 660px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 230px;
+    }
+
+    /* การ์ดทั่วไป */
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-card);
+      padding: 22px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .card-header-flex {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    /* ปุ่มกด */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1.5px solid transparent;
+      border-radius: var(--radius-control);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 16px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.16s ease;
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 13px;
+      border-radius: 10px;
+    }
+
+    .btn-primary {
+      background-color: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--navy-hover);
+    }
+
+    .btn-highlight {
+      background-color: var(--yellow);
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    .btn-highlight:hover {
+      filter: brightness(0.96);
+    }
+
+    .btn-outline {
+      background-color: #FFFFFF;
+      color: var(--text-main);
+      border-color: var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--bg-subtle);
+      border-color: var(--navy);
+    }
+
+    .btn-ghost-light {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      border-color: rgba(250, 204, 21, 0.45);
+    }
+
+    .btn-ghost-light:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* ปุ่มยืนยันสิทธิ์สีเขียว และ ปุ่มยกเลิกสิทธิ์สีแดง */
+    .btn-confirm {
+      background-color: var(--green);
+      color: #FFFFFF;
+    }
+
+    .btn-confirm:hover {
+      background-color: var(--green-hover);
+    }
+
+    .btn-cancel {
+      background-color: var(--red);
+      color: #FFFFFF;
+    }
+
+    .btn-cancel:hover {
+      background-color: var(--red-hover);
+    }
+
+    /* ป้ายสถานะยืนยันสิทธิ์แล้วสีเทา */
+    .badge-confirmed {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--done-bg);
+      color: var(--done-text);
+      border: 1px solid #D1D5DB;
+      border-radius: var(--radius-pill);
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* ป้ายสายงานและรหัสกิจกรรม */
+    .track-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      background-color: var(--yellow-soft);
+      color: var(--text-main);
+      border: 1px solid var(--yellow);
+    }
+
+    .code-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      background-color: var(--navy);
+      color: #FFFFFF;
+      border: none;
+      cursor: pointer;
+    }
+
+    .code-badge:hover {
+      background-color: var(--navy-hover);
+    }
+
+    /* กล่องยอดผู้ลงทะเบียน / เปิดรับสมัคร */
+    .quota-box {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-control);
+      padding: 14px 16px;
+      min-width: 240px;
+    }
+
+    .quota-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background-color: #E2E8F0;
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: var(--navy);
+      border-radius: var(--radius-pill);
+      transition: width 0.3s ease;
+    }
+
+    /* รายชื่อผู้สมัคร */
+    .applicant-list {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .applicant-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-control);
+    }
+
+    .applicant-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .applicant-index {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .applicant-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ฟิลเตอร์สายงาน */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-card);
+      padding: 14px 18px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .filter-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border-strong);
+      background-color: #FFFFFF;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background-color: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    /* ฟอร์ม */
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .admin-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .input-control, .select-control, .textarea-control {
+      width: 100%;
+      padding: 10px 13px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-control);
+      background-color: #FFFFFF;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input-control:focus, .select-control:focus, .textarea-control:focus {
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.35);
+    }
+
+    /* กล่องแจ้งเตือนและผลลัพธ์ตามเงื่อนไขที่กำหนด */
+    .alert-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-control);
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+
+    .alert-symbol {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* 1) กรอกอีเมล/PIN ไม่ตรง: กล่องสีแดง ตัวอักษรสีขาว สัญลักษณ์ ! */
+    .alert-mismatch {
+      background-color: var(--red-box-bg);
+      color: #FFFFFF;
+      border: 1px solid var(--red-box-border);
+    }
+
+    .alert-mismatch .alert-symbol {
+      background-color: rgba(255, 255, 255, 0.24);
+      color: #FFFFFF;
+    }
+
+    /* 2) ทำรายการไม่สำเร็จ: กล่องสีแดง ตัวอักษรสีขาว สัญลักษณ์ ✕ */
+    .alert-failed {
+      background-color: var(--red-box-bg);
+      color: #FFFFFF;
+      border: 1px solid var(--red-box-border);
+    }
+
+    .alert-failed .alert-symbol {
+      background-color: rgb(107, 42, 42);
+      color: #FFFFFF;
+    }
+
+    /* 3) ยืนยันสิทธิ์สำเร็จ: กล่องสีเขียว ข้อความสีดำ สัญลักษณ์ ✓ */
+    .alert-success {
+      background-color: var(--green-box-bg);
+      color: #111827;
+      border: 1.5px solid var(--green-box-border);
+    }
+
+    .alert-success .alert-symbol {
+      background-color: var(--green);
+      color: #FFFFFF;
+    }
+
+    /* แถบผลลัพธ์ด้านบนสุดของหน้าแรก */
+    #status-banner-area {
+      margin-bottom: 4px;
+    }
+
+    /* กล่องข้อมูลทดสอบ */
+    .demo-box {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--yellow);
+      border-radius: var(--radius-card);
+      padding: 16px 20px;
+      font-size: 13px;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background-color: rgba(15, 41, 74, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 460px;
+      background-color: #FFFFFF;
+      color: var(--text-main);
+      border-radius: var(--radius-card);
+      padding: 24px;
+      box-shadow: 0 20px 44px rgba(15, 41, 74, 0.24);
+      border-top: 4px solid var(--navy);
+    }
+
+    .modal-card.wide {
+      max-width: 560px;
+    }
+
+    .code-pre {
+      background-color: var(--navy);
+      color: #F8FAFC;
+      padding: 16px;
+      border-radius: var(--radius-control);
+      font-size: 12px;
+      overflow-x: auto;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    @media (max-width: 860px) {
+      .admin-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .form-grid-2, .form-grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .hero-banner {
+        padding: 20px;
+      }
+      .hero-title {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- แถบนำทาง -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" onclick="switchView('home')">
+        <div class="brand-icon">
+          <i data-lucide="calendar-check-2" style="width:22px;height:22px;"></i>
+        </div>
+        <div>
+          <h1 class="brand-title">Ford Community Center</h1>
+        </div>
+      </div>
+
+      <nav class="nav-group">
+        <button id="nav-home" class="nav-btn active" onclick="switchView('home')">
+          <span>หน้าแรก</span>
+        </button>
+        <button id="nav-admin"
+        class="nav-btn"
+        onclick="switchView('admin')"
+        style="background: none; border: none; box-shadow: none;">
+             <span>ผู้ดูแล</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container-main">
+
+    <!-- ==================== หน้าแรก ==================== -->
+    <section id="view-home" class="section-stack">
+
+      <!-- พื้นที่แสดงกล่องผลลัพธ์ยืนยันสิทธิ์สำเร็จ / ทำรายการไม่สำเร็จ -->
+      <div id="status-banner-area"></div>
+
+      <!-- แถบตัวกรองสายงาน -->
+      <div class="filter-bar">
+        <div class="filter-buttons">
+          <span style="font-size:12px;font-weight:700;color:var(--text-muted);margin-right:4px;">สาย:</span>
+          <button type="button" class="filter-btn active" data-track="ALL" onclick="setTrackFilter('ALL')">ทั้งหมด</button>
+          <button type="button" class="filter-btn" data-track="Aa" onclick="setTrackFilter('Aa')">Aa</button>
+          <button type="button" class="filter-btn" data-track="Bb" onclick="setTrackFilter('Bb')">Bb</button>
+          <button type="button" class="filter-btn" data-track="Cc" onclick="setTrackFilter('Cc')">Cc</button>
+          <button type="button" class="filter-btn" data-track="Dd" onclick="setTrackFilter('Dd')">Dd</button>
+          <button type="button" class="filter-btn" data-track="Ee" onclick="setTrackFilter('Ee')">Ee</button>
+        </div>
+        <div style="font-size:13px;color:var(--text-muted);">
+          กิจกรรมทั้งหมด <strong id="home-activity-count" style="color:var(--text-main);">0</strong> รายการ
+        </div>
+      </div>
+
+      <!-- รายการกิจกรรมประจำสัปดาห์ -->
+      <div id="activities-container" class="section-stack"></div>
+
+    </section>
+
+    <!-- ==================== กลุ่มผู้ดูแล (โพสต์งาน) ==================== -->
+    <section id="view-admin" class="section-stack hidden">
+
+      <!-- ฟอร์มล็อกอินผู้ดูแล -->
+      <div id="admin-login-panel" class="card" style="max-width:440px;margin:0 auto;width:100%;">
+        <div style="text-align:center;margin-bottom:20px;">
+          <h2 style="margin:0;font-size:20px;font-weight:700;">เข้าสู่ระบบ</h2>
+          <p style="margin:4px 0 0;font-size:13px;color:var(--text-muted);">กรอกข้อมูลเพื่อโพสต์กิจกรรม</p>
+        </div>
+
+        <div id="admin-login-alert"></div>
+
+        <form onsubmit="handleAdminLogin(event)">
+          <div class="field-group">
+            <label class="field-label" for="admin-email">อีเมล</label>
+            <input id="admin-email" type="email" class="input-control" required placeholder="admin@activity.org" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="admin-password">รหัสผ่าน</label>
+            <input id="admin-password" type="password" class="input-control" required placeholder="กรอกรหัสผ่าน" />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">
+            <i data-lucide="log-in" style="width:16px;height:16px;"></i>
+            <span>log in</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- แดชบอร์ดโพสต์งานของผู้ดูแล -->
+      <div id="admin-dashboard-panel" class="section-stack hidden">
+        <div class="text" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:right ;gap:12px;padding:1px 22px;">
+          <div>
+            <strong id="active-admin-email" style="margin-left:2px;"></strong>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="handleAdminLogout()">
+            <i data-lucide="log-out" style="width:14px;height:14px;"></i>
+            <span>ออกจากระบบ</span>
+          </button>
+        </div>  
+
+        <div class="admin-layout">
+          <!-- แบบฟอร์มโพสต์กิจกรรม -->
+          <div class="card">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px;">
+              <div>
+                <h2 style="margin:0;font-size:22px;font-weight:700;">กรอกข้อมูล</h2>
+              </div>
+            </div>
+
+            <form onsubmit="handlePostActivity(event)">
+              <div class="field-group">
+                <label class="field-label" for="post-title">ชื่อกิจกรรม</label>
+                <input id="post-title" type="text" class="input-control" required placeholder="ระบุชื่อกิจกรรม" />
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field-group">
+                  <label class="field-label" for="post-track">สาย</label>
+                  <select id="post-track" class="select-control" onchange="updateCodePreview()" required>
+                    <option value="Aa">Aa - สายงาน Aa</option>
+                    <option value="Bb">Bb - สายงาน Bb</option>
+                    <option value="Cc">Cc - สายงาน Cc</option>
+                    <option value="Dd">Dd - สายงาน Dd</option>
+                    <option value="Ee">Ee - สายงาน Ee</option>
+                  </select>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="post-capacity">จำนวนเปิดรับสมัคร</label>
+                  <input id="post-capacity" type="number" min="1" max="10" class="input-control" required placeholder="ระบุจำนวนเปิดรับสมัคร" />
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="post-detail">รายละเอียดกิจกรรม</label>
+                <textarea id="post-detail" rows="3" class="textarea-control" required placeholder="ระบุรายละเอียดกิจกรรม สถานที่ หรือเงื่อนไข"></textarea>
+              </div>
+
+              <div class="form-grid-3">
+                <div class="field-group">
+                  <label class="field-label" for="post-date">วันที่</label>
+                  <input id="post-date" type="date" class="input-control" onchange="updateCodePreview()" required />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="post-start">เวลาเริ่ม</label>
+                  <input id="post-start" type="time" value="09:00" class="input-control" required />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="post-end">เวลาจบ</label>
+                  <input id="post-end" type="time" value="12:00" class="input-control" required />
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary">
+                <span>Submit</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- รายการโพสต์ในระบบ -->
+          <div class="card">
+            <h3 style="margin:0 0 4px;font-size:16px;font-weight:700;">โพสต์ที่เผยแพร่แล้ว</h3>
+            <p style="margin:0 0 14px;font-size:12px;color:var(--text-muted);">ตรวจสอบหรือลบโพสต์กิจกรรม</p>
+            <div id="admin-post-list" class="section-stack" style="gap:10px;"></div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL ยืนยันสิทธิ์ / ยกเลิกสิทธิ์ ==================== -->
+  <div id="verify-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px;">
+        <div>
+          <h3 id="verify-modal-title" style="margin:0;font-size:17px;font-weight:700;">ยืนยันสิทธิ์</h3>
+          <p style="margin:3px 0 0;font-size:12px;color:var(--text-muted);">กรอกอีเมลและ PIN 6 หลัก เดียวกับข้อมูลใน Google Form</p>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeVerifyModal()">✕</button>
+      </div>
+
+      <div style="background-color:var(--bg-subtle);border:1px solid var(--border-soft);border-radius:8px;padding:8px;margin-bottom:8px;font-size:12px;">
+        <div> <span id="verify-target-name">-</span></div>
+        <div style="color:var(--text-muted);font-size:12px;">รหัสกิจกรรม: <span id="verify-target-code" class="font-mono-code">-</span></div>
+      </div>
+
+      <div id="verify-modal-alert"></div>
+
+      <form onsubmit="submitVerifyAction(event)">
+        <div class="field-group">
+          <label class="field-label" for="verify-email-input">อีเมล</label>
+          <input id="verify-email-input" type="email" class="input-control" required placeholder="example@school.ac.th" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="verify-pin-input">PIN 6 หลัก</label>
+          <input id="verify-pin-input" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" class="input-control font-mono-code" required placeholder="ตัวเลข 6 หลัก" />
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeVerifyModal()">ยกเลิก</button>
+          <button id="verify-submit-btn" type="submit" class="btn btn-confirm btn-sm">ตกลง</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // กุญแจเก็บข้อมูลใน LocalStorage
+    const DB_KEYS = {
+      ACTIVITIES: 'reg_sys_activities_v2',
+      REGISTRATIONS: 'reg_sys_registrations_v2',
+      ADMINS: 'reg_sys_admins_v2',
+      SESSION_ADMIN: 'reg_sys_session_admin_v2'
+    };
+
+    // ข้อมูลผู้ดูแลเริ่มต้น
+    const SEED_ADMINS = [
+      { email: 'admin@activity.org', password: 'admin1234' }
+    ];
+
+    // กิจกรรมประจำสัปดาห์เริ่มต้น
+    const SEED_ACTIVITIES = [
+      {
+        id: 'act-101',
+        code: 'Aa-111226',
+        track: 'Aa',
+        title: 'ค่ายพัฒนาทักษะการคิดวิเคราะห์และโครงงานสายงาน Aa',
+        description: 'เรียนรู้การตั้งคำถาม วิเคราะห์ข้อมูล และออกแบบโครงงานร่วมกับพี่เลี้ยง',
+        capacity: 15,
+        date: '2026-12-11',
+        startTime: '09:00',
+        endTime: '12:00'
+      },
+      {
+        id: 'act-102',
+        code: 'Bb-151226',
+        track: 'Bb',
+        title: 'เวิร์กชอปออกแบบสื่อสร้างสรรค์สายงาน Bb',
+        description: 'ฝึกปฏิบัติการออกแบบกราฟิกและสื่อประชาสัมพันธ์กิจกรรมโรงเรียน',
+        capacity: 12,
+        date: '2026-12-15',
+        startTime: '13:00',
+        endTime: '16:00'
+      }
+    ];
+
+    // รายชื่อผู้สมัครเริ่มต้น (จำลองข้อมูลจาก Google Form)
+    const SEED_REGISTRATIONS = [
+      {
+        id: 'reg-201',
+        fullName: 'น้องพลอย ใจดี',
+        school: 'โรงเรียนสตรีวิทยา',
+        grade: 'ม.5',
+        activityCode: 'Aa-111226',
+        dateTime: '11/12/2026 09:00',
+        email: 'ploy@school.ac.th',
+        pin: '123456',
+        phone: '0811112222',
+        confirmed: false
+      },
+      {
+        id: 'reg-202',
+        fullName: 'กิตติภพ รักเรียน',
+        school: 'โรงเรียนสวนกุหลาบวิทยาลัย',
+        grade: 'ม.4',
+        activityCode: 'Aa-111226',
+        dateTime: '11/12/2026 09:00',
+        email: 'kitti@school.ac.th',
+        pin: '654321',
+        phone: '0822223333',
+        confirmed: false
+      },
+      {
+        id: 'reg-203',
+        fullName: 'ณัฐวุฒิ เก่งกล้า',
+        school: 'โรงเรียนเทพศิรินทร์',
+        grade: 'ม.6',
+        activityCode: 'Bb-151226',
+        dateTime: '15/12/2026 13:00',
+        email: 'nat@school.ac.th',
+        pin: '112233',
+        phone: '0833334444',
+        confirmed: false
+      }
+    ];
+
+    let activities = [];
+    let registrations = [];
+    let admins = [];
+    let currentAdmin = null;
+    let selectedTrack = 'ALL';
+    let modalContext = null; // { mode: 'confirm' | 'cancel', regId: string }
+
+    // โหลดข้อมูลจาก LocalStorage พร้อมดักจับข้อผิดพลาด
+    function initData() {
+      try {
+        const rawAct = localStorage.getItem(DB_KEYS.ACTIVITIES);
+        const rawReg = localStorage.getItem(DB_KEYS.REGISTRATIONS);
+        const rawAdm = localStorage.getItem(DB_KEYS.ADMINS);
+        const rawSess = localStorage.getItem(DB_KEYS.SESSION_ADMIN);
+
+        activities = rawAct ? JSON.parse(rawAct) : [...SEED_ACTIVITIES];
+        registrations = rawReg ? JSON.parse(rawReg) : [...SEED_REGISTRATIONS];
+        admins = rawAdm ? JSON.parse(rawAdm) : [...SEED_ADMINS];
+        currentAdmin = rawSess ? JSON.parse(rawSess) : null;
+
+        if (!rawAct) persistActivities();
+        if (!rawReg) persistRegistrations();
+        if (!rawAdm) persistAdmins();
+      } catch (err) {
+        activities = [...SEED_ACTIVITIES];
+        registrations = [...SEED_REGISTRATIONS];
+        admins = [...SEED_ADMINS];
+        currentAdmin = null;
+      }
+    }
+
+    function persistActivities() {
+      localStorage.setItem(DB_KEYS.ACTIVITIES, JSON.stringify(activities));
+    }
+
+    function persistRegistrations() {
+      localStorage.setItem(DB_KEYS.REGISTRATIONS, JSON.stringify(registrations));
+    }
+
+    function persistAdmins() {
+      localStorage.setItem(DB_KEYS.ADMINS, JSON.stringify(admins));
+    }
+
+    function resetSystemData() {
+      activities = [...SEED_ACTIVITIES];
+      registrations = [...SEED_REGISTRATIONS];
+      admins = [...SEED_ADMINS];
+      persistActivities();
+      persistRegistrations();
+      persistAdmins();
+      renderStatusBanner('success', 'รีเซ็ตข้อมูลเริ่มต้นเรียบร้อยแล้ว');
+      renderHomeView();
+      renderAdminView();
+    }
+
+    // ป้องกัน XSS เมื่อแสดงข้อความของผู้ใช้
+    function escapeHtml(value) {
+      if (value === null || value === undefined) return '';
+      return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // แสดงกล่องแจ้งเตือนตามประเภทที่กำหนด:
+    // - 'mismatch': กล่องสีแดง ตัวอักษรสีขาว สัญลักษณ์ !
+    // - 'failed': กล่องสีแดง ตัวอักษรสีขาว สัญลักษณ์ ✕
+    // - 'success': กล่องสีเขียว ข้อความสีดำ สัญลักษณ์ ✓
+    function buildAlertHtml(type, message) {
+      let cls = 'alert-failed';
+      let symbol = '✕';
+      if (type === 'mismatch') {
+        cls = 'alert-mismatch';
+        symbol = '!';
+      } else if (type === 'success') {
+        cls = 'alert-success';
+        symbol = '✓';
+      }
+      return `
+        <div class="alert-box ${cls}" role="alert">
+          <span class="alert-symbol">${symbol}</span>
+          <span>${escapeHtml(message)}</span>
+        </div>
+      `;
+    }
+
+    function renderStatusBanner(type, message) {
+      const area = document.getElementById('status-banner-area');
+      if (!area) return;
+      area.innerHTML = buildAlertHtml(type, message);
+    }
+
+    // สลับหน้า (หน้าแรก / ผู้ดูแล )
+    function switchView(viewName) {
+      const map = {
+        'home': { sec: 'view-home', btn: 'nav-home' },
+        'admin': { sec: 'view-admin', btn: 'nav-admin' },
+      };
+
+      Object.keys(map).forEach((key) => {
+        const secEl = document.getElementById(map[key].sec);
+        const btnEl = document.getElementById(map[key].btn);
+        if (key === viewName) {
+          secEl.classList.remove('hidden');
+          btnEl.classList.add('active');
+        } else {
+          secEl.classList.add('hidden');
+          btnEl.classList.remove('active');
+        }
+      });
+
+      if (viewName === 'home') renderHomeView();
+      if (viewName === 'admin') renderAdminView();
+      lucide.createIcons();
+    }
+
+    // ตัวกรองสายงานบนหน้าแรก
+    function setTrackFilter(track) {
+      selectedTrack = track;
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.track === track);
+      });
+      renderHomeView();
+    }
+
+    function formatThaiDate(isoDate) {
+      if (!isoDate || !isoDate.includes('-')) return isoDate || '-';
+      const [y, m, d] = isoDate.split('-');
+      return `${d}/${m}/${Number(y) + 543}`;
+    }
+
+    function copyCode(code) {
+      try {
+        const tmp = document.createElement('input');
+        tmp.value = code;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand('copy');
+        document.body.removeChild(tmp);
+        renderStatusBanner('success', `คัดลอกรหัสกิจกรรม ${code} แล้ว`);
+      } catch (err) {
+        renderStatusBanner('failed', 'ทำรายการไม่สำเร็จ ไม่สามารถคัดลอกรหัสได้');
+      }
+    }
+
+    // แสดงผลหน้าแรก
+    function renderHomeView() {
+      const container = document.getElementById('activities-container');
+      const countEl = document.getElementById('home-activity-count');
+
+      const list = selectedTrack === 'ALL'
+        ? activities
+        : activities.filter((a) => a.track === selectedTrack);
+
+      countEl.textContent = list.length;
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="card" style="text-align:center;color:var(--text-muted);">
+            ยังไม่มีโพสต์กิจกรรมในสายงานนี้
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      container.innerHTML = list.map((act) => {
+        const actRegs = registrations.filter(
+          (r) => String(r.activityCode || '').trim().toUpperCase() === String(act.code).trim().toUpperCase()
+        );
+        const currentCount = actRegs.length;
+        const pct = Math.min(100, Math.round((currentCount / Math.max(1, act.capacity)) * 100));
+
+        const rowsHtml = actRegs.length === 0
+          ? `<div style="padding:14px;background-color:var(--bg-subtle);border:1px dashed var(--border-strong);border-radius:12px;font-size:13px;color:var(--text-muted);text-align:center;">
+               ยังไม่มีผู้ลงทะเบียนในกิจกรรมนี้
+             </div>`
+          : actRegs.map((reg, idx) => `
+              <div class="applicant-row">
+                <div class="applicant-meta">
+                  <span class="applicant-index">${idx + 1}</span>
+                  <div>
+                    <div style="font-weight:700;font-size:14px;">
+                      ${escapeHtml(reg.fullName)}
+                      <span style="font-weight:500;font-size:12px;color:var(--text-muted);">(${escapeHtml(reg.grade || '-')})</span>
+                    </div>
+                    <div style="font-size:12px;color:var(--text-muted);">${escapeHtml(reg.school || '-')}</div>
+                  </div>
+                </div>
+
+                <div class="applicant-actions">
+                  ${reg.confirmed
+                    ? `<span class="badge-confirmed">✓ ยืนยันสิทธิ์</span>`
+                    : `<button type="button" class="btn btn-confirm btn-sm" onclick="openVerifyModal('confirm', '${escapeHtml(reg.id)}')">ยืนยันสิทธิ์</button>
+                       <button type="button" class="btn btn-cancel btn-sm" onclick="openVerifyModal('cancel', '${escapeHtml(reg.id)}')">ยกเลิกสิทธิ์</button>`
+                  }
+                </div>
+              </div>
+            `).join('');
+
+        return `
+          <article class="card">
+            <div class="card-header-flex">
+              <div style="flex:1;min-width:260px;">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;">
+                  <span class="track-badge">สายงาน ${escapeHtml(act.track)}</span>
+                  <button type="button" class="code-badge font-mono-code" onclick="copyCode('${escapeHtml(act.code)}')" title="คลิกเพื่อคัดลอกรหัส">
+                    <span>รหัส: ${escapeHtml(act.code)}</span>
+                  </button>
+                </div>
+                <h3 style="margin:0 0 6px;font-size:19px;font-weight:700;">${escapeHtml(act.title)}</h3>
+                <p style="margin:0 0 10px;font-size:14px;color:var(--text-muted);">${escapeHtml(act.description)}</p>
+                <div style="display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--text-main);">
+                  <span><strong>วันที่:</strong> ${escapeHtml(formatThaiDate(act.date))}</span>
+                  <span><strong>เวลา:</strong> ${escapeHtml(act.startTime)} - ${escapeHtml(act.endTime)} น.</span>
+                </div>
+              </div>
+
+              <div class="quota-box">
+                <div class="quota-top">
+                  <span style="color:var(--text-muted);font-weight:600;">ผู้ลงทะเบียน / เปิดรับสมัคร</span>
+                  <strong style="font-size:15px;">${currentCount} / ${act.capacity}</strong>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width:${pct}%;"></div>
+                </div>
+                <a href="https://forms.gle/kKU8eCeCdHTe5ynn8" target="_blank" rel="noopener noreferrer" class="btn btn-highlight btn-sm" style="width:100%;">
+                  <span>กรอกฟอร์มสมัคร</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="applicant-list">
+              <div style="font-size:13px;font-weight:700;">รายชื่อผู้สมัคร (${currentCount} คน)</div>
+              ${rowsHtml}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    // เปิด Modal ยืนยันสิทธิ์ หรือ ยกเลิกสิทธิ์
+    function openVerifyModal(mode, regId) {
+      const reg = registrations.find((r) => r.id === regId);
+      if (!reg) {
+        renderStatusBanner('failed', 'ทำรายการไม่สำเร็จ ไม่พบข้อมูลผู้สมัคร');
+        return;
+      }
+
+      modalContext = { mode, regId };
+      document.getElementById('verify-modal-title').textContent =
+        mode === 'confirm' ? 'ยืนยันสิทธิ์เข้าร่วมกิจกรรม' : 'ยกเลิกสิทธิ์การสมัคร';
+      document.getElementById('verify-target-name').textContent = `${reg.fullName} (${reg.school || '-'})`;
+      document.getElementById('verify-target-code').textContent = reg.activityCode;
+      document.getElementById('verify-email-input').value = '';
+      document.getElementById('verify-pin-input').value = '';
+      document.getElementById('verify-modal-alert').innerHTML = '';
+
+      const submitBtn = document.getElementById('verify-submit-btn');
+      if (mode === 'confirm') {
+        submitBtn.className = 'btn btn-confirm btn-sm';
+        submitBtn.textContent = 'ยืนยันสิทธิ์';
+      } else {
+        submitBtn.className = 'btn btn-cancel btn-sm';
+        submitBtn.textContent = 'ยืนยันยกเลิกสิทธิ์';
+      }
+
+      document.getElementById('verify-modal').classList.remove('hidden');
+    }
+
+    function closeVerifyModal() {
+      modalContext = null;
+      document.getElementById('verify-modal').classList.add('hidden');
+    }
+
+    // ตรวจสอบอีเมลและ PIN 6 หลักกับข้อมูลใน Google Form
+    function submitVerifyAction(event) {
+      event.preventDefault();
+      if (!modalContext) return;
+
+      const emailInput = document.getElementById('verify-email-input').value.trim().toLowerCase();
+      const pinInput = document.getElementById('verify-pin-input').value.trim();
+      const modalAlert = document.getElementById('verify-modal-alert');
+
+      const idx = registrations.findIndex((r) => r.id === modalContext.regId);
+      if (idx === -1) {
+        modalAlert.innerHTML = buildAlertHtml('failed', 'ทำรายการไม่สำเร็จ ไม่พบรายชื่อผู้สมัคร');
+        renderStatusBanner('failed', 'ทำรายการไม่สำเร็จ ไม่พบรายชื่อผู้สมัคร');
+        return;
+      }
+
+      const target = registrations[idx];
+      const emailMatched = String(target.email || '').trim().toLowerCase() === emailInput;
+      const pinMatched = String(target.pin || '').trim() === pinInput;
+
+      if (!emailMatched || !pinMatched) {
+        modalAlert.innerHTML = buildAlertHtml('mismatch', 'อีเมลหรือ PIN 6 หลักไม่ตรงกับข้อมูลใน Google Form');
+        renderStatusBanner('failed', `ทำรายการไม่สำเร็จ: อีเมลหรือ PIN 6 หลักของ ${target.fullName} ไม่ถูกต้อง`);
+        return;
+      }
+
+      if (modalContext.mode === 'confirm') {
+        registrations[idx].confirmed = true;
+        persistRegistrations();
+        closeVerifyModal();
+        renderHomeView();
+        renderStatusBanner('success', `ยืนยันสิทธิ์สำเร็จ (${target.fullName})`);
+      } else {
+        const removedName = target.fullName;
+        registrations.splice(idx, 1);
+        persistRegistrations();
+        closeVerifyModal();
+        renderHomeView();
+        renderStatusBanner('failed', `ยกเลิกสิทธิ์สำเร็จ รายชื่อของ ${removedName} ถูกลบออกจากหน้าแรกแล้ว`);
+      }
+    }
+
+    // ==================== กลุ่มผู้ดูแล (ล็อกอิน + โพสต์งาน) ====================
+    function renderAdminView() {
+      const loginPanel = document.getElementById('admin-login-panel');
+      const dashPanel = document.getElementById('admin-dashboard-panel');
+
+      if (!currentAdmin) {
+        loginPanel.classList.remove('hidden');
+        dashPanel.classList.add('hidden');
+      } else {
+        loginPanel.classList.add('hidden');
+        dashPanel.classList.remove('hidden');
+        document.getElementById('active-admin-email').textContent = currentAdmin.email;
+
+        const dateEl = document.getElementById('post-date');
+        if (!dateEl.value) {
+          dateEl.value = '2026-12-11';
+        }
+        updateCodePreview();
+        renderAdminPostList();
+      }
+      lucide.createIcons();
+    }
+
+    function toggleAddAdminForm() {
+      document.getElementById('add-admin-form').classList.toggle('hidden');
+    }
+
+    function handleAddAdmin(event) {
+      event.preventDefault();
+      const email = document.getElementById('new-admin-email').value.trim().toLowerCase();
+      const password = document.getElementById('new-admin-password').value;
+
+      if (admins.some((a) => a.email.toLowerCase() === email)) {
+        document.getElementById('admin-login-alert').innerHTML =
+          buildAlertHtml('failed', 'ทำรายการไม่สำเร็จ อีเมลผู้ดูแลนี้มีอยู่ในระบบแล้ว');
+        return;
+      }
+
+      admins.push({ email, password });
+      persistAdmins();
+      event.target.reset();
+      event.target.classList.add('hidden');
+      document.getElementById('admin-login-alert').innerHTML =
+        buildAlertHtml('success', `บันทึกอีเมลผู้ดูแล ${email} เข้าระบบเรียบร้อยแล้ว`);
+    }
+
+    function handleAdminLogin(event) {
+      event.preventDefault();
+      const email = document.getElementById('admin-email').value.trim().toLowerCase();
+      const password = document.getElementById('admin-password').value;
+      const alertBox = document.getElementById('admin-login-alert');
+
+      const found = admins.find((a) => a.email.toLowerCase() === email && a.password === password);
+      if (!found) {
+        alertBox.innerHTML = buildAlertHtml('failed', 'ทำรายการไม่สำเร็จ อีเมลหรือรหัสผ่านผู้ดูแลไม่ถูกต้อง');
+        return;
+      }
+
+      alertBox.innerHTML = '';
+      currentAdmin = { email: found.email };
+      localStorage.setItem(DB_KEYS.SESSION_ADMIN, JSON.stringify(currentAdmin));
+      event.target.reset();
+      renderAdminView();
+    }
+
+    function handleAdminLogout() {
+      currentAdmin = null;
+      localStorage.removeItem(DB_KEYS.SESSION_ADMIN);
+      renderAdminView();
+    }
+
+    // สร้างรหัสกิจกรรมอัตโนมัติ: [สายงาน]-[DD][MM][YY]
+    function buildActivityCode(track, isoDate) {
+      const fallback = `${track}111226`;
+      if (!isoDate || !isoDate.includes('-')) return fallback;
+      const [yyyy, mm, dd] = isoDate.split('-');
+      const day2 = String(dd || '01').padStart(2, '0').slice(-2);
+      const month2 = String(mm || '01').padStart(2, '0').slice(-2);
+      const year2 = String(yyyy || '26').slice(-2);
+      return `${track}${day2}${month2}${year2}`;
+    }
+
+    function updateCodePreview() {
+      const el = document.getElementById('preview-code');if (!el) return;
+      const track = document.getElementById('post-track').value;
+      const isoDate = document.getElementById('post-date').value;
+      document.getElementById('preview-code').textContent = buildActivityCode(track, isoDate);
+    }
+
+    function handlePostActivity(event) {
+      event.preventDefault();
+      try {
+        const track = document.getElementById('post-track').value;
+        const capacity = parseInt(document.getElementById('post-capacity').value, 10);
+        const title = document.getElementById('post-title').value.trim();
+        const description = document.getElementById('post-detail').value.trim();
+        const date = document.getElementById('post-date').value;
+        const startTime = document.getElementById('post-start').value;
+        const endTime = document.getElementById('post-end').value;
+
+        if (!title || !description || !date || !capacity || capacity < 1) {
+          renderStatusBanner('failed', 'ทำรายการไม่สำเร็จ กรุณากรอกข้อมูลโพสต์ให้ครบถ้วน');
+          return;
+        }
+
+        const code = buildActivityCode(track, date);
+        activities.unshift({
+          id: 'act-' + Date.now(),
+          code,
+          track,
+          title,
+          description,
+          capacity,
+          date,
+          startTime,
+          endTime
+        });
+        persistActivities();
+
+        document.getElementById('post-title').value = '';
+        document.getElementById('post-detail').value = '';
+        switchView('home');
+        renderStatusBanner('success', `โพสต์กิจกรรมสำเร็จ รหัสกิจกรรมคือ ${code}`);
+      } catch (err) {
+        renderStatusBanner('failed', 'ทำรายการไม่สำเร็จ เกิดข้อผิดพลาดในการบันทึกโพสต์');
+      }
+    }
+
+    function deleteActivityPost(actId) {
+      activities = activities.filter((a) => a.id !== actId);
+      persistActivities();
+      renderAdminPostList();
+    }
+
+    function renderAdminPostList() {
+      const box = document.getElementById('admin-post-list');
+      if (activities.length === 0) {
+        box.innerHTML = `<div style="font-size:13px;color:var(--text-muted);">ยังไม่มีโพสต์กิจกรรม</div>`;
+        return;
+      }
+
+      box.innerHTML = activities.map((act) => {
+        const count = registrations.filter(
+          (r) => String(r.activityCode || '').trim().toUpperCase() === act.code.toUpperCase()
+        ).length;
+        return `
+          <div style="border:1px solid var(--border-soft);background-color:var(--bg-subtle);border-radius:12px;padding:12px;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">
+            <div>
+              <div class="font-mono-code" style="font-size:12px;font-weight:700;color:var(--navy);">${escapeHtml(act.code)}</div>
+              <div style="font-size:13px;font-weight:700;">${escapeHtml(act.title)}</div>
+              <div style="font-size:12px;color:var(--text-muted);">สมัคร ${count}/${act.capacity} • ${escapeHtml(formatThaiDate(act.date))}</div>
+            </div>
+            <button type="button" class="btn btn-cancel btn-sm" onclick="deleteActivityPost('${escapeHtml(act.id)}')">ลบ</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== จำลองและนำเข้าข้อมูลจาก GOOGLE FORM ====================
+    function openSimulateModal() {
+      const selectEl = document.getElementById('sim-code');
+      selectEl.innerHTML = activities.map(
+        (a) => `<option value="${escapeHtml(a.code)}">${escapeHtml(a.code)} - ${escapeHtml(a.title)}</option>`
+      ).join('');
+
+      document.getElementById('sim-datetime').value = '11/12/2026 09:00';
+      document.getElementById('simulate-modal').classList.remove('hidden');
+    }
+
+    function closeSimulateModal() {
+      document.getElementById('simulate-modal').classList.add('hidden');
+    }
+
+    function submitSimulatedForm(event) {
+      event.preventDefault();
+      const fullName = document.getElementById('sim-fullname').value.trim();
+      const school = document.getElementById('sim-school').value.trim();
+      const grade = document.getElementById('sim-grade').value.trim();
+      const activityCode = document.getElementById('sim-code').value.trim();
+      const dateTime = document.getElementById('sim-datetime').value.trim();
+      const phone = document.getElementById('sim-phone').value.trim();
+      const email = document.getElementById('sim-email').value.trim();
+      const pin = ('000000' + document.getElementById('sim-pin').value.trim()).slice(-6);
+
+      registrations.push({
+        id: 'reg-' + Date.now(),
+        fullName,
+        school,
+        grade,
+        activityCode,
+        dateTime,
+        email,
+        pin,
+        phone,
+        confirmed: false
+      });
+      persistRegistrations();
+      closeSimulateModal();
+      event.target.reset();
+      switchView('home');
+      renderStatusBanner('success', `รับข้อมูลจาก Google Form ของ ${fullName} เข้าสู่ระบบแล้ว`);
+    }
+
+    function importSheetRows() {
+      const raw = document.getElementById('sheet-paste-input').value.trim();
+      if (!raw) {
+        renderStatusBanner('failed', 'ทำรายการไม่สำเร็จ กรุณาวางข้อมูลจาก Google Sheets ก่อน');
+        return;
+      }
+
+      const lines = raw.split(/\r?\n/).filter((l) => l.trim() !== '');
+      let added = 0;
+
+      lines.forEach((line) => {
+        const cols = line.includes('\t') ? line.split('\t') : line.split(',');
+        if (cols.length >= 7) {
+          const fullName = cols[0].trim();
+          if (!fullName || fullName === 'ชื่อ นามสกุล') return;
+
+          registrations.push({
+            id: 'reg-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+            fullName,
+            school: (cols[1] || '').trim(),
+            grade: (cols[2] || '').trim(),
+            activityCode: (cols[3] || '').trim(),
+            dateTime: (cols[4] || '').trim(),
+            email: (cols[5] || '').trim(),
+            pin: ('000000' + (cols[6] || '').trim()).slice(-6),
+            phone: (cols[7] || '').trim(),
+            confirmed: false
+          });
+          added++;
+        }
+      });
+
+      if (added === 0) {
+        renderStatusBanner('failed', 'ทำรายการไม่สำเร็จ รูปแบบคอลัมน์ไม่ถูกต้อง');
+        return;
+      }
+
+      persistRegistrations();
+      document.getElementById('sheet-paste-input').value = '';
+      switchView('home');
+      renderStatusBanner('success', `นำเข้าข้อมูลผู้สมัครจาก Google Sheets สำเร็จ ${added} รายการ`);
+    }
+
+    window.onload = function () {
+      initData();
+      renderHomeView();
+      renderAdminView();
+      lucide.createIcons();
+    };
+  </script>
+</body>
+</html>
